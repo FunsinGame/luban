@@ -212,7 +212,8 @@ public class ExcelStream
         //{
         //    throw new Exception($"cell:{datas[curIndex - 1]} 无法读取到足够多的数据");
         //}
-        return notSkip ? ReadMayNull() : ReadSkipNull();
+        //return notSkip ? ReadMayNull() : ReadSkipNull();
+        return ReadMayNull();
     }
 
     private object ReadMayNull()

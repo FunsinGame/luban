@@ -19,6 +19,10 @@ class ExcelStreamDataCreator : ITypeFuncVisitor<ExcelStream, DType>
 
     private static bool CreateBool(object x)
     {
+        if (x == null)
+        {
+            return false;
+        }
         if (x is bool b)
         {
             return b;
@@ -45,7 +49,7 @@ class ExcelStreamDataCreator : ITypeFuncVisitor<ExcelStream, DType>
         {
             return null;
         }
-        if (!LoadDataUtil.TryParseExcelByteFromNumberOrConstAlias(d.ToString(), out byte v))
+        if (!LoadDataUtil.TryParseExcelByteFromNumberOrConstAlias(d == null ? "0" : d.ToString(), out byte v))
         {
             throw new InvalidExcelDataException($"{d} 不是 byte 类型值");
         }
@@ -59,7 +63,7 @@ class ExcelStreamDataCreator : ITypeFuncVisitor<ExcelStream, DType>
         {
             return null;
         }
-        if (!LoadDataUtil.TryParseExcelShortFromNumberOrConstAlias(d.ToString(), out short v))
+        if (!LoadDataUtil.TryParseExcelShortFromNumberOrConstAlias(d == null ? "0" : d.ToString(), out short v))
         {
             throw new InvalidExcelDataException($"{d} 不是 short 类型值");
         }
@@ -73,7 +77,7 @@ class ExcelStreamDataCreator : ITypeFuncVisitor<ExcelStream, DType>
         {
             return null;
         }
-        var ds = d.ToString();
+        var ds = d == null ? "0" : d.ToString();
         //if (field?.Remapper is TEnum te)
         //{
         //    if (te.DefineEnum.TryValueByNameOrAlias(ds, out var c))
@@ -95,7 +99,7 @@ class ExcelStreamDataCreator : ITypeFuncVisitor<ExcelStream, DType>
         {
             return null;
         }
-        var ds = d.ToString();
+        var ds = d == null ? "0" : d.ToString();
         //if (field?.Remapper is TEnum te)
         //{
         //    if (te.DefineEnum.TryValueByNameOrAlias(ds, out var c))
@@ -117,7 +121,7 @@ class ExcelStreamDataCreator : ITypeFuncVisitor<ExcelStream, DType>
         {
             return null;
         }
-        if (!float.TryParse(d.ToString(), out var v))
+        if (!float.TryParse(d == null ? "0" : d.ToString(), out var v))
         {
             throw new InvalidExcelDataException($"{d} 不是 float 类型值");
         }
@@ -131,7 +135,7 @@ class ExcelStreamDataCreator : ITypeFuncVisitor<ExcelStream, DType>
         {
             return null;
         }
-        if (!double.TryParse(d.ToString(), out var v))
+        if (!double.TryParse(d == null ? "0" : d.ToString(), out var v))
         {
             throw new InvalidExcelDataException($"{d} 不是 double 类型值");
         }
@@ -145,11 +149,7 @@ class ExcelStreamDataCreator : ITypeFuncVisitor<ExcelStream, DType>
         {
             return null;
         }
-        if (d == null)
-        {
-            throw new InvalidExcelDataException($"枚举值不能为空");
-        }
-        return new DEnum(type, d.ToString().Trim());
+        return new DEnum(type, (d == null ? "0" : d.ToString()).Trim());
     }
 
     public DType Accept(TString type, ExcelStream x)
@@ -178,7 +178,7 @@ class ExcelStreamDataCreator : ITypeFuncVisitor<ExcelStream, DType>
         {
             return new DDateTime(datetime);
         }
-        return DataUtil.CreateDateTime(d.ToString());
+        return DataUtil.CreateDateTime(d == null ? "1970-01-01 00:00:00" : d.ToString());
     }
 
     private List<DType> CreateBeanFields(DefBean bean, ExcelStream stream)
